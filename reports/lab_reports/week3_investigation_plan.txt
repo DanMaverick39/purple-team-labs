@@ -1,0 +1,30 @@
+TARGET (what I'm investigating):I'm investigating a Python `http.server`
+ test web server on my Kali VM, serving `~/cybersecurity/labs/scantest`
+
+SCOPE (what is allowed, what is not): Everything is allowed
+
+QUESTIONS I WANT TO ANSWER:
+ 1.What address it has and what is it's gateway?
+ 2.What is it listening on as seen from inside?
+ 3.What does it expose as seen from outside?
+ 4.What does it's web service say about itself?
+ 5.What does the conversation look like on the wire?
+
+TOOLS I'LL USE FOR EACH QUESTION:
+ 1.ip addr, ip route
+ 2.ss
+ 3.nmap
+ 4.curl -v
+ 5.tshark
+
+WHAT I EXPECT TO FIND (my predictions):
+1. An address and a default gateway
+2. All the ports it is listening on
+3. The state of it's ports and the services running on them, maybe even
+   the version.
+4. The whole conversation that went on as I sent a request and the 
+   servers response.
+5. The conversation that went on and the small details, 
+   the packets that were sent. 
+
+That's a wrap on this right? After you correct my reasoning of course

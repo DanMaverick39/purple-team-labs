@@ -1,0 +1,9 @@
+What happened: A user was trying multiple times to login as admin within a short time frame and eventually did. So it is suggested that it could be a brute force attack because there were multiple tried attempts within a short period of time.
+Evidence: Lines 1 to 4(Nov 25 10:01:03 server sshd: Failed password for admin from 203.0.113.9 port 51233
+Nov 25 10:01:05 server sshd: Failed password for admin from 203.0.113.9 port 51234
+Nov 25 10:01:07 server sshd: Failed password for admin from 203.0.113.9 port 51236
+Nov 25 10:01:09 server sshd: Failed password for admin from 203.0.113.9 port 51236
+Nov 25 10:02:15 server sshd: Accepted password for admin from 203.0.113.9 port 51240)
+ show failed attempts from the particular address within 2 second intervals and that would be a cause of suspicion.
+Additional information needed: I would need to see whether the address trying to login as admin is one that has been used before and is trusted, maybe by looking into past logs. I would also need to verify that it is actually the admin making such requests which wouldn't be possible by the logs alone, maybe  a call or a way to reach out to him would be considered. A threshold check should also be implemented if it has passed the stipulated amount.
+

@@ -1,0 +1,55 @@
+Shalllom
+WEEK 3 NETWORK INVESTIGATION: SUMMARY
+
+TARGET AND SCOPE: The target is the Python http.server test web server on
+                  my Kali VM, serving ~/cybersecurity/labs/scantest 
+                  (127.0.0.1:8000)
+
+		  The scope is my own Kali VM - 127.0.0.1
+                  it's own address 10.0.2.15, and my test services on
+                  ports 8000 and 8001.
+                  
+FINDINGS
+ 1. Address and gateway: The Address is 10.0.2.15/24 and the gateway 
+                         is 10.0.2.2
+ 2. Listening, inside view: It was listening on 127.0.0.1:8000 only,
+                            not 0.0.0.0
+ 3. Exposed, outside view (127.0.0.1 versus 10.0.2.15): 127.0.0.1 shows
+              8000 open, http, simpleHTTPServer 0.6 (Python 3.13.14). 
+              While 10.0.2.15 shows 8000 filtered. {So I need a bit
+              of clarity here, because I thought 127.0.0.1 is my 
+              machine and 10.0.2.15 is it's address, running nmap
+              on both should yield the same outcome, right?}
+ 4. What the web service says about itself: It showed 200 for about.html,
+              a server header naming simpleHTTP/0.6 Python/3.13.14, and 
+              content-type text/html
+ 5. The conversation on the wire (which packets were the handshake,
+ request, response, close):
+Packets	What they are
+1 to 3	The three-way handshake (SYN, SYN-ACK, ACK)
+4	GET /about.html, the request
+6	The response headers (HTTP/1.0 200 OK)
+8	The response body, labelled text/html. It’s small because your 
+the page is only 20 bytes
+10 to 12	The connection closing (FIN)
+5, 7, 9	Plain ACKs, each one saying “got it”
+
+PREDICTIONS: which matched, and which (if any) did not: All the 
+             predictions matched
+
+SECURITY NOTES (what a defender would see, and one thing the service
+ reveals that an attacker could use): A defender would be able to 
+         see what requests were sent and what responses it got and 
+         from where. Multiple failed or restricted requests from 
+         one address would be a cause of concern.
+         An attacker could see the ports open on the server and try
+         to maneuver a way to get in. The exact software version
+         (Python 3.13.14) was exposed by nmap -sV, and an attacker
+         could look up known weaknesses for that version. 
+
+LIMITS: 
+[+]Everything ran on one machine, over loopback, not across a
+        real network;
+[+]The traffic was plain HTTP, with no encryption involved;
+[+]I inspected one page, and none of this confirms a vulnerability.
+        It only describes what the service exposes.

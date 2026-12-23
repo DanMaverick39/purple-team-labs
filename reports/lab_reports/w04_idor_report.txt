@@ -1,0 +1,28 @@
+Title: IDOR Vulnerability Report — DVWA Authorisation Bypass
+
+[Intro, 1-2 sentences]
+This report documents an IDOR vulnerability found and exploited on a local,
+authorized DVWA instance (127.0.0.1), via DVWA's Authorisation Bypass page.
+
+Vulnerability:
+"IDOR is when an application uses a user-supplied identifier, like an id,
+to give access to a resource without checking whether the person it's
+granting access to is actually who is meant to have it."
+
+Cause:
+An authorisation check is missing on the server. So the id-swap
+worked because the server didn't have proper authorisation, so it allowed
+any user to do stuff that they aren't meant to do.
+
+Potential Impact:
+An attacker could have access to sites or information and data that he 
+isn't meant to normally have access to, which is an example of privilege
+escalation. "Depending on what actions the vulnerable endpoint supports,
+this could extend beyond updates to data deletion or other admin actions,
+though this specific test only demonstrated an update."
+
+How a developer could prevent it:
+"Before applying any update, the server must verify that the id in the
+request belongs to the currently authenticated user, or that the user's
+role permits acting on any record. If the id doesn't match the logged-in
+user and they lack elevated permissions, the request should be rejected."

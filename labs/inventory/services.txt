@@ -1,0 +1,3 @@
+name,address,port
+local-web-server,127.0.0.1,8000
+cookie-lab-server,127.0.0.1,8001

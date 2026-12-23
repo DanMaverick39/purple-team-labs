@@ -1,0 +1,6 @@
+FAILED LOGINS BY USER
+=====================
+admin: 3 failed logins
+root: 1 failed logins
+guest: 1 failed logins
+Total failed logins: 5

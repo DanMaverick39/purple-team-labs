@@ -1,0 +1,17 @@
+FAILED LOGIN REPORT
+-------------------------
+143.0.2.4 : 6 FAILED logins
+  ⚠ ALERT: 143.0.2.4 exceeded threshold (3)
+Total FAILED logins: 6
+
+SUCCESS LOGIN REPORT
+-------------------------
+143.0.2.4 : 2 SUCCESS logins
+Total SUCCESS logins: 2
+
+REQUEST LOGIN REPORT
+-------------------------
+/admin/users?id : 2 REQUEST logins
+/admin/export?format : 1 REQUEST logins
+Total REQUEST logins: 3
+

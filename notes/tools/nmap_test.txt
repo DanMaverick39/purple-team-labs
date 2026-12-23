@@ -1,0 +1,1 @@
+“Scanned own machine with Nmap: 8000 open on 127.0.0.1, 9999 closed, 8000 filtered via 10.0.2.15. Binding decides which addresses can reach a service. Open = exposed service, not a confirmed vulnerability.”

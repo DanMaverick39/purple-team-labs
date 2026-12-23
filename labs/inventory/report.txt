@@ -1,0 +1,6 @@
+=====================
+LAB SERVICE INVENTORY
+---------------------
+local-web-server -> 127.0.0.1:8000
+cookie-lab-server -> 127.0.0.1:8001
+Total services: 2

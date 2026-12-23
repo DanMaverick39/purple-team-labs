@@ -1,0 +1,349 @@
+== Q1: address and gateway ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:5be6:bda7:1025:cbc/64 fe80::bf0f:dcc0:dfc6:f440/64 
+default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100 
+== Q2: listening, inside view ==
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*
+== Q3: exposed, outside view ==
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-18 10:16 -0500
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000067s latency).
+
+PORT     STATE SERVICE VERSION
+8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.13.14)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.60 seconds
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-18 10:16 -0500
+Nmap scan report for 10.0.2.15
+Host is up.
+
+PORT     STATE    SERVICE
+8000/tcp filtered http-alt
+
+Nmap done: 1 IP address (1 host up) scanned in 6.26 seconds
+== Q4: what the service says ==
+*   Trying 127.0.0.1:8000...
+* Established connection to 127.0.0.1 (127.0.0.1 port 8000) from 127.0.0.1 port 37134 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+> GET /about.html HTTP/1.1
+> Host: 127.0.0.1:8000
+> User-Agent: curl/8.20.0
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.13.14
+< Date: Wed, 18 Nov 2026 15:16:37 GMT
+< Content-type: text/html
+< Content-Length: 20
+< Last-Modified: Sat, 14 Nov 2026 20:12:36 GMT
+< 
+{ [20 bytes data]
+100     20 100     20   0      0  11668      0                              0100     20 100     20   0      0  10928      0                              0100     20 100     20   0      0  10405      0                              0
+* shutting down connection #0
+<h1>About page</h1>
+== Q1: address and gateway ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:5be6:bda7:1025:cbc/64 fe80::bf0f:dcc0:dfc6:f440/64 
+default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100 
+== Q2: listening, inside view ==
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*
+== Q3: exposed, outside view ==
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-18 10:22 -0500
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000048s latency).
+
+PORT     STATE SERVICE VERSION
+8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.13.14)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.44 seconds
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-18 10:22 -0500
+Nmap scan report for 10.0.2.15
+Host is up.
+
+PORT     STATE    SERVICE
+8000/tcp filtered http-alt
+
+Nmap done: 1 IP address (1 host up) scanned in 6.08 seconds
+== Q4: what the service says ==
+*   Trying 127.0.0.1:8000...
+* Established connection to 127.0.0.1 (127.0.0.1 port 8000) from 127.0.0.1 port 54200 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+> GET /about.html HTTP/1.1
+> Host: 127.0.0.1:8000
+> User-Agent: curl/8.20.0
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.13.14
+< Date: Wed, 18 Nov 2026 15:22:34 GMT
+< Content-type: text/html
+< Content-Length: 20
+< Last-Modified: Sat, 14 Nov 2026 20:12:36 GMT
+< 
+{ [20 bytes data]
+100     20 100     20   0      0  12391      0                              0100     20 100     20   0      0  11621      0                              0100     20 100     20   0      0  11086      0                              0
+* shutting down connection #0
+<h1>About page</h1>
+== Q1: address and gateway ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:5be6:bda7:1025:cbc/64 fe80::bf0f:dcc0:dfc6:f440/64 
+default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100 
+== Q2: listening, inside view ==
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*
+== Q3: exposed, outside view ==
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-18 10:41 -0500
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000082s latency).
+
+PORT     STATE SERVICE VERSION
+8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.13.14)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.47 seconds
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-18 10:41 -0500
+Nmap scan report for 10.0.2.15
+Host is up.
+
+PORT     STATE    SERVICE
+8000/tcp filtered http-alt
+
+Nmap done: 1 IP address (1 host up) scanned in 6.12 seconds
+== Q4: what the service says ==
+*   Trying 127.0.0.1:8000...
+* Established connection to 127.0.0.1 (127.0.0.1 port 8000) from 127.0.0.1 port 43392 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+> GET /about.html HTTP/1.1
+> Host: 127.0.0.1:8000
+> User-Agent: curl/8.20.0
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.13.14
+< Date: Wed, 18 Nov 2026 15:41:28 GMT
+< Content-type: text/html
+< Content-Length: 20
+< Last-Modified: Sat, 14 Nov 2026 20:12:36 GMT
+< 
+{ [20 bytes data]
+100     20 100     20   0      0   8764      0                              0100     20 100     20   0      0   8176      0                              0100     20 100     20   0      0   7773      0                              0
+* shutting down connection #0
+<h1>About page</h1>
+== Q1: address and gateway ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:5be6:bda7:1025:cbc/64 fe80::bf0f:dcc0:dfc6:f440/64 
+default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100 
+== Q2: listening, inside view ==
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*
+== Q3: exposed, outside view ==
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-18 10:41 -0500
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000046s latency).
+
+PORT     STATE SERVICE VERSION
+8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.13.14)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.48 seconds
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-18 10:41 -0500
+Nmap scan report for 10.0.2.15
+Host is up.
+
+PORT     STATE    SERVICE
+8000/tcp filtered http-alt
+
+Nmap done: 1 IP address (1 host up) scanned in 6.15 seconds
+== Q4: what the service says ==
+*   Trying 127.0.0.1:8000...
+* Established connection to 127.0.0.1 (127.0.0.1 port 8000) from 127.0.0.1 port 49660 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+> GET /about.html HTTP/1.1
+> Host: 127.0.0.1:8000
+> User-Agent: curl/8.20.0
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.13.14
+< Date: Wed, 18 Nov 2026 15:42:06 GMT
+< Content-type: text/html
+< Content-Length: 20
+< Last-Modified: Sat, 14 Nov 2026 20:12:36 GMT
+< 
+{ [20 bytes data]
+100     20 100     20   0      0  15772      0                              0100     20 100     20   0      0  14695      0                              0100     20 100     20   0      0  13860      0                              0
+* shutting down connection #0
+<h1>About page</h1>
+== Q1: address and gateway ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:5be6:bda7:1025:cbc/64 fe80::bf0f:dcc0:dfc6:f440/64 
+default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100 
+== Q2: listening, inside view ==
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*
+== Q3: exposed, outside view ==
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-18 10:50 -0500
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000051s latency).
+
+PORT     STATE SERVICE VERSION
+8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.13.14)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.47 seconds
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-18 10:50 -0500
+Nmap scan report for 10.0.2.15
+Host is up.
+
+PORT     STATE    SERVICE
+8000/tcp filtered http-alt
+
+Nmap done: 1 IP address (1 host up) scanned in 4.59 seconds
+== Q4: what the service says ==
+*   Trying 127.0.0.1:8000...
+* Established connection to 127.0.0.1 (127.0.0.1 port 8000) from 127.0.0.1 port 44912 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+> GET /about.html HTTP/1.1
+> Host: 127.0.0.1:8000
+> User-Agent: curl/8.20.0
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.13.14
+< Date: Wed, 18 Nov 2026 15:51:04 GMT
+< Content-type: text/html
+< Content-Length: 20
+< Last-Modified: Sat, 14 Nov 2026 20:12:36 GMT
+< 
+{ [20 bytes data]
+100     20 100     20   0      0  10899      0                              0100     20 100     20   0      0  10121      0                              0100     20 100     20   0      0   9541      0                              0
+* shutting down connection #0
+<h1>About page</h1>
+== Q5: the wire ==
+    1 0.000000000    127.0.0.1 → 127.0.0.1    TCP 74 50096 → 8000 [SYN] Seq=0 Win=65495 Len=0 MSS=65495 SACK_PERM TSval=709998798 TSecr=0 WS=512
+    2 0.000014840    127.0.0.1 → 127.0.0.1    TCP 74 8000 → 50096 [SYN, ACK] Seq=0 Ack=1 Win=65483 Len=0 MSS=65495 SACK_PERM TSval=1298610730 TSecr=709998798 WS=512
+    3 0.000048057    127.0.0.1 → 127.0.0.1    TCP 66 50096 → 8000 [ACK] Seq=1 Ack=1 Win=65536 Len=0 TSval=709998798 TSecr=1298610730
+    4 0.000142567    127.0.0.1 → 127.0.0.1    HTTP 154 GET /about.html HTTP/1.1 
+    5 0.000149616    127.0.0.1 → 127.0.0.1    TCP 66 8000 → 50096 [ACK] Seq=1 Ack=89 Win=65536 Len=0 TSval=1298610730 TSecr=709998798
+    6 0.002089348    127.0.0.1 → 127.0.0.1    TCP 252 HTTP/1.0 200 OK 
+    7 0.002112849    127.0.0.1 → 127.0.0.1    TCP 66 50096 → 8000 [ACK] Seq=89 Ack=187 Win=65536 Len=0 TSval=709998800 TSecr=1298610732
+    8 0.002149412    127.0.0.1 → 127.0.0.1    HTTP 86 HTTP/1.0 200 OK  (text/html)
+    9 0.002153008    127.0.0.1 → 127.0.0.1    TCP 66 50096 → 8000 [ACK] Seq=89 Ack=207 Win=65536 Len=0 TSval=709998800 TSecr=1298610732
+   10 0.002205143    127.0.0.1 → 127.0.0.1    TCP 66 8000 → 50096 [FIN, ACK] Seq=207 Ack=89 Win=65536 Len=0 TSval=1298610732 TSecr=709998800
+   11 0.002235208    127.0.0.1 → 127.0.0.1    TCP 66 50096 → 8000 [FIN, ACK] Seq=89 Ack=208 Win=65536 Len=0 TSval=709998800 TSecr=1298610732
+   12 0.002252498    127.0.0.1 → 127.0.0.1    TCP 66 8000 → 50096 [ACK] Seq=208 Ack=90 Win=65536 Len=0 TSval=1298610732 TSecr=709998800
+== Q5: the wire ==
+    1 0.000000000    127.0.0.1 → 127.0.0.1    TCP 74 52012 → 8000 [SYN] Seq=0 Win=65495 Len=0 MSS=65495 SACK_PERM TSval=2638005747 TSecr=0 WS=512
+    2 0.000014504    127.0.0.1 → 127.0.0.1    TCP 74 8000 → 52012 [SYN, ACK] Seq=0 Ack=1 Win=65483 Len=0 MSS=65495 SACK_PERM TSval=2386138940 TSecr=2638005747 WS=512
+    3 0.000025007    127.0.0.1 → 127.0.0.1    TCP 66 52012 → 8000 [ACK] Seq=1 Ack=1 Win=65536 Len=0 TSval=2638005748 TSecr=2386138940
+    4 0.000111682    127.0.0.1 → 127.0.0.1    HTTP 154 GET /about.html HTTP/1.1 
+    5 0.000116993    127.0.0.1 → 127.0.0.1    TCP 66 8000 → 52012 [ACK] Seq=1 Ack=89 Win=65536 Len=0 TSval=2386138940 TSecr=2638005748
+    6 0.002120963    127.0.0.1 → 127.0.0.1    TCP 252 HTTP/1.0 200 OK 
+    7 0.002135758    127.0.0.1 → 127.0.0.1    TCP 66 52012 → 8000 [ACK] Seq=89 Ack=187 Win=65536 Len=0 TSval=2638005750 TSecr=2386138942
+    8 0.002278255    127.0.0.1 → 127.0.0.1    HTTP 86 HTTP/1.0 200 OK  (text/html)
+    9 0.002286623    127.0.0.1 → 127.0.0.1    TCP 66 52012 → 8000 [ACK] Seq=89 Ack=207 Win=65536 Len=0 TSval=2638005750 TSecr=2386138942
+   10 0.002389143    127.0.0.1 → 127.0.0.1    TCP 66 52012 → 8000 [FIN, ACK] Seq=89 Ack=207 Win=65536 Len=0 TSval=2638005750 TSecr=2386138942
+   11 0.003623209    127.0.0.1 → 127.0.0.1    TCP 66 8000 → 52012 [FIN, ACK] Seq=207 Ack=90 Win=65536 Len=0 TSval=2386138943 TSecr=2638005750
+   12 0.003674268    127.0.0.1 → 127.0.0.1    TCP 66 52012 → 8000 [ACK] Seq=90 Ack=208 Win=65536 Len=0 TSval=2638005751 TSecr=2386138943
+== Q1: address and gateway ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:5be6:bda7:1025:cbc/64 fe80::bf0f:dcc0:dfc6:f440/64 
+default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100 
+== Q2: listening, inside view ==
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*
+== Q3: exposed, outside view ==
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-19 07:05 -0500
+Stats: 0:00:06 elapsed; 0 hosts completed (1 up), 1 undergoing Service Scan
+Service scan Timing: About 0.00% done
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000049s latency).
+
+PORT     STATE SERVICE VERSION
+8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.13.14)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.51 seconds
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-19 07:05 -0500
+Stats: 0:00:00 elapsed; 0 hosts completed (0 up), 0 undergoing Host Discovery
+Parallel DNS resolution of 1 host. Timing: About 0.00% done
+== Q1: address and gateway ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:5be6:bda7:1025:cbc/64 fe80::bf0f:dcc0:dfc6:f440/64 
+default via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 metric 100 
+== Q2: listening, inside view ==
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*
+== Q3: exposed, outside view ==
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-19 07:06 -0500
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000073s latency).
+
+PORT     STATE SERVICE VERSION
+8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.13.14)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.45 seconds
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-19 07:06 -0500
+Nmap scan report for 10.0.2.15
+Host is up.
+
+PORT     STATE    SERVICE
+8000/tcp filtered http-alt
+
+Nmap done: 1 IP address (1 host up) scanned in 6.09 seconds
+== Q4: what the service says ==
+*   Trying 127.0.0.1:8000...
+* Established connection to 127.0.0.1 (127.0.0.1 port 8000) from 127.0.0.1 port 60492 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+> GET /about.html HTTP/1.1
+> Host: 127.0.0.1:8000
+> User-Agent: curl/8.20.0
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.13.14
+< Date: Thu, 19 Nov 2026 12:06:15 GMT
+< Content-type: text/html
+< Content-Length: 20
+< Last-Modified: Sat, 14 Nov 2026 20:12:36 GMT
+< 
+{ [20 bytes data]
+100     20 100     20   0      0  20790      0                              0100     20 100     20   0      0  19011      0                              0100     20 100     20   0      0  17636      0                              0
+* shutting down connection #0
+<h1>About page</h1>
